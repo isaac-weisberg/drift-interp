@@ -133,7 +133,7 @@ export function updateSimulation(timestamp: number) {
         const newPosition = vectorAdd(circleCenter, vectorFromCircleCenterToNewPosition)
 
         sim.pos = newPosition
-        sim.angle = normalizeRads(sim.angle + progressInRadians)
+        sim.angle = normalizeRads(sim.angle + progressRelativeAngle)
         sim.onAngleChanged()
     }
 
