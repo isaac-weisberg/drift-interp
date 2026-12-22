@@ -1,4 +1,5 @@
 import carTopDownImagePath from './assets/996topdown-transparent.png'
+import { debugDraw } from './debugDraw'
 import { loadImageBitmap } from './loadImageBitmap'
 import * as sim from './sim'
 
@@ -18,19 +19,21 @@ const canvasResizeObserver = new ResizeObserver((entries) => {
 })
 canvasResizeObserver.observe(canvas)
 
-const canvasContext = canvas.getContext('2d')!
+const context = canvas.getContext('2d')!
 
 function render(timestamp: number) {
     sim.updateSimulation(timestamp)
 
-    canvasContext.resetTransform()
-    canvasContext.fillStyle = '#eeeeee'
-    canvasContext.fillRect(0, 0, canvas.width, canvas.height)
+    context.resetTransform()
+    context.fillStyle = '#eeeeee'
+    context.fillRect(0, 0, canvas.width, canvas.height)
 
-    canvasContext.translate(sim.sim.pos[0], sim.sim.pos[1])
-    canvasContext.rotate(sim.sim.angle)
-    canvasContext.fillStyle = 'red'
-    canvasContext.drawImage(carTopDownImageBitmap, -sim.carSize.l * 0.5, -sim.carSize.w * 0.5, sim.carSize.l, sim.carSize.w)
+    context.translate(sim.sim.pos[0], sim.sim.pos[1])
+    context.rotate(sim.sim.angle)
+    context.fillStyle = 'red'
+    context.drawImage(carTopDownImageBitmap, -sim.carSize.l * 0.5, -sim.carSize.w * 0.5, sim.carSize.l, sim.carSize.w)
+
+    debugDraw(context)
 
     requestAnimationFrame(render)
 }

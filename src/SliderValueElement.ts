@@ -21,6 +21,11 @@ interface SliderValueView {
     root: HTMLDivElement
     textLabel: HTMLDivElement
     rangeElement: HTMLInputElement
+    valueLabel: HTMLDivElement
+    minButton: GenericButton
+    maxButton: GenericButton
+    zeroButton: GenericButton
+    formatter: (val: number) => string
 }
 
 function formatInt(num: number): string {
@@ -38,85 +43,93 @@ function createView(params: SliderValueParams): SliderValueView {
         return div
     }
 
-    const root = div({className: 'sliderValueRoot'})
+    const root = div({ className: 'sliderValueRoot' })
 
-    
-    const sliderValueUpperContainer = div({className:'sliderValueUpperContainer'})
+    const sliderValueUpperContainer = div({ className: 'sliderValueUpperContainer' })
     root.appendChild(sliderValueUpperContainer)
 
-    const textLabel = div({className: 'sliderValueTextLabel'})
-    textLabel.textContent = params.label 
+    const textLabel = div({ className: 'sliderValueTextLabel' })
+    textLabel.textContent = params.label
     sliderValueUpperContainer.appendChild(textLabel)
 
     const formatter = formatters[params.format]
 
-
-    const valueLabel = div({className: 'sliderValueValueLabel'})
-    updateLabel()
+    const valueLabel = div({ className: 'sliderValueValueLabel' })
     sliderValueUpperContainer.appendChild(valueLabel)
 
-    const sliderValueInnerContainer = div({className:'sliderValueInnerContainer'})
+    const sliderValueInnerContainer = div({ className: 'sliderValueInnerContainer' })
     root.appendChild(sliderValueInnerContainer)
 
-    function updateLabel() {
-        valueLabel.textContent = formatter(params.getVal())
-    }
-    
     const rangeElement = document.createElement('input')
     rangeElement.type = 'range'
     rangeElement.min = params.minVal as unknown as string
     rangeElement.max = params.maxVal as unknown as string
-    updateInput()
     sliderValueInnerContainer.appendChild(rangeElement)
-
-    function updateInput() {
-        rangeElement.value = params.getVal() as unknown as string
-    }
-
-    rangeElement.oninput = () => {
-        params.setVal(Number(rangeElement.value))
-        updateLabel()
-    }
 
     const minButton = new GenericButton('Min')
     sliderValueInnerContainer.appendChild(minButton.root)
-    minButton.onClick = () => {
-        params.setVal(params.minVal)
-        updateInput()
-        updateLabel()
-    }
+
     const maxButton = new GenericButton('Max')
     sliderValueInnerContainer.appendChild(maxButton.root)
-    maxButton.onClick = () => {
-        params.setVal(params.maxVal)
-        updateInput()
-        updateLabel()
-    }
+
     const zeroButton = new GenericButton('Zero')
     sliderValueInnerContainer.appendChild(zeroButton.root)
-    zeroButton.onClick = () => {
-        params.setVal(0)
-        updateInput()
-        updateLabel()
-    }
-
 
     return {
         root,
         textLabel,
         rangeElement,
+        valueLabel,
+        minButton,
+        maxButton,
+        zeroButton,
+        formatter,
     }
 }
 
 export class SliderValue {
     readonly params: SliderValueParams
-
     readonly view: SliderValueView
-     
 
     constructor(params: SliderValueParams) {
         this.params = params
 
         this.view = createView(params)
+
+        this.view.rangeElement.oninput = () => {
+            params.setVal(Number(this.view.rangeElement.value))
+            this.updateLabel()
+        }
+        this.view.minButton.onClick = () => {
+            params.setVal(params.minVal)
+            this.updateInput()
+            this.updateLabel()
+        }
+        this.view.maxButton.onClick = () => {
+            params.setVal(params.maxVal)
+            this.updateInput()
+            this.updateLabel()
+        }
+        this.view.zeroButton.onClick = () => {
+            params.setVal(0)
+            this.updateInput()
+            this.updateLabel()
+        }
+
+        this.updateInput()
+        this.updateLabel()
+    }
+
+    updateLabel() {
+        this.view.valueLabel.textContent = this.view.formatter(this.params.getVal())
+    }
+
+    updateInput() {
+        this.view.rangeElement.value = this.params.getVal() as unknown as string
+    }
+
+    refresh() {
+        this.updateInput()
+        this.updateLabel()
     }
 }
