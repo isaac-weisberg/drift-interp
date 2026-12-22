@@ -1,0 +1,26 @@
+.sliderValueElementRoot {
+    display: flex;
+    flex-direction: column;
+}
+
+.sliderValueTextLabel {
+    padding: 2px 16px;
+    font-size: 18px;
+    font-weight: regular;
+}
+.sliderValueUpperContainer {
+    display: flex;
+    flex-direction: row;
+    padding: 4px 16px;
+}
+.sliderValueValueLabel {
+    padding: 2px 16px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.sliderValueInnerContainer {
+    display: flex;
+    flex-direction: row;
+    padding: 4px 16px;
+}

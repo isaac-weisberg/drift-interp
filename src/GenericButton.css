@@ -1,0 +1,10 @@
+.genericButton {
+    border-style: solid;
+    border-width: 1px;
+    border-color: #DE3848;
+    color: #DE3848;
+    border-radius: 2px;
+    background-color: transparent;
+    cursor: pointer;
+    margin: 2px 2px;
+}
