@@ -18,7 +18,10 @@ const directAngleSlider = new SliderValue({
     },
     format: 'int'
 })
-sim.onAngleChanged = () => directAngleSlider.refresh()
+sim.onAngleChanged = () => {
+    angleDegrees = sim.angle / Math.PI * 180
+    directAngleSlider.refresh()
+}
 
 parent.appendChild(directAngleSlider.view.root)
 
